@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ریاضی‌کده</string>
+    <string name="title_activity_main">ریاضی‌کده</string>
+    <string name="package_name">ir.mathkade.app</string>
+    <string name="custom_url_scheme">ir.mathkade.app</string>
+</resources>

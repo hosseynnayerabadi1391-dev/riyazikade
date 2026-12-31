@@ -1,0 +1,76 @@
+{
+  "name": "mathkade",
+  "private": true,
+  "version": "5.2.0",
+  "description": "ریاضی‌کده — پلتفرم جامع آموزش ریاضی پایه نهم از صفر تا سمپاد (وب، PWA، ویندوز، اندروید)",
+  "author": "HOSSEYN Nayerabadi",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "electron:dev": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win nsis",
+    "android:sync": "npm run build && cap sync android",
+    "android:open": "cap open android",
+    "test:e2e": "node scripts/e2e-check.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@fontsource/vazirmatn": "^5.1.0",
+    "katex": "^0.16.11",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "@types/katex": "^0.16.7",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.1",
+    "vite-plugin-pwa": "^0.21.1"
+  },
+  "build": {
+    "appId": "ir.mathkade.app",
+    "productName": "Riyazikade",
+    "copyright": "ریاضی‌کده",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icon-512.png",
+      "artifactName": "Riyazikade-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ریاضی‌کده"
+    }
+  }
+}
